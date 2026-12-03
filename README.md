@@ -1,6 +1,14 @@
 # Room booking API
 
-REST API for booking meeting rooms. Go + Fiber + GORM, runs on PostgreSQL or MySQL/MariaDB.
+REST API for booking meeting rooms, with a small Thai web UI. Go + Fiber + GORM, runs on PostgreSQL or
+MySQL/MariaDB.
+
+## Web UI
+
+Open `/` (for example `https://room-booking-no-agent.onrender.com/`). The page lists rooms, creates rooms,
+shows a room's bookings for a chosen day in the browser's time zone, books a slot and cancels bookings.
+It is plain HTML/CSS/JS embedded in the binary (`internal/adapter/web/static`), served from the same origin
+as the API, with a strict Content-Security-Policy (no inline code) and user text rendered only as text.
 
 ## Run
 

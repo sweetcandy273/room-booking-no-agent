@@ -13,6 +13,7 @@ import (
 
 	apphttp "roombooking/internal/adapter/http"
 	"roombooking/internal/adapter/repository/gormrepo"
+	"roombooking/internal/adapter/web"
 	"roombooking/internal/infrastructure/config"
 	"roombooking/internal/infrastructure/database"
 	"roombooking/internal/infrastructure/server"
@@ -58,7 +59,7 @@ func run(log *slog.Logger) error {
 
 	roomUC := room.NewService(gormrepo.NewRoomRepo(db))
 	bookingUC := booking.NewService(gormrepo.NewBookingRepo(db), time.Now, cfg.MaxAdvance)
-	app := server.New(log,
+	app, err := server.New(log,
 		server.Options{
 			ReadTimeout:    cfg.HTTPReadTimeout,
 			WriteTimeout:   cfg.HTTPWriteTimeout,
@@ -66,10 +67,14 @@ func run(log *slog.Logger) error {
 			BodyLimit:      cfg.HTTPBodyLimit,
 			RequestTimeout: cfg.RequestTimeout,
 		},
+		web.NewHandler(),
 		apphttp.NewHealthHandler(sqlDB, cfg.HealthTimeout, log),
 		apphttp.NewRoomHandler(roomUC),
 		apphttp.NewBookingHandler(bookingUC, cfg.DefaultTZ),
 	)
+	if err != nil {
+		return err
+	}
 
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()

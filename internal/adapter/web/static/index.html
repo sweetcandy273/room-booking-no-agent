@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ระบบจองห้องประชุม</title>
+  <link rel="stylesheet" href="/static/app.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <h1>ระบบจองห้องประชุม</h1>
+    <p class="subtitle">เลือกห้อง ดูตารางรายวัน แล้วจองได้ทันที</p>
+  </header>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <main class="layout">
+    <section class="panel rooms" aria-labelledby="rooms-title">
+      <div class="panel-head">
+        <h2 id="rooms-title">ห้องประชุม</h2>
+        <button type="button" id="refresh-rooms" class="ghost" aria-label="โหลดรายการห้องใหม่">รีเฟรช</button>
+      </div>
+      <ul id="room-list" class="room-list" aria-label="รายการห้อง"></ul>
+      <p id="rooms-empty" class="empty" hidden>ยังไม่มีห้อง สร้างห้องแรกด้านล่างได้เลย</p>
+      <button type="button" id="more-rooms" class="ghost wide" hidden>โหลดเพิ่ม</button>
+
+      <form id="room-form" class="card form" novalidate>
+        <h3>สร้างห้องใหม่</h3>
+        <label>ชื่อห้อง
+          <input name="name" maxlength="100" required placeholder="เช่น ห้องประชุม A">
+        </label>
+        <label>จำนวนที่นั่ง
+          <input name="capacity" type="number" min="1" max="10000" required placeholder="เช่น 8">
+        </label>
+        <p class="form-error" data-error hidden></p>
+        <button type="submit">สร้างห้อง</button>
+      </form>
+    </section>
+
+    <section class="panel schedule" aria-labelledby="schedule-title">
+      <div id="no-room" class="placeholder">
+        <h2>เลือกห้องจากรายการก่อน</h2>
+        <p>จะเห็นตารางการจองของห้องนั้นตามวันที่ที่เลือก</p>
+      </div>
+
+      <div id="room-view" hidden>
+        <div class="panel-head">
+          <div>
+            <h2 id="schedule-title"></h2>
+            <p id="room-meta" class="muted"></p>
+          </div>
+        </div>
+
+        <div class="day-nav">
+          <button type="button" id="prev-day" class="ghost" aria-label="วันก่อนหน้า">‹</button>
+          <input type="date" id="day" aria-label="วันที่">
+          <button type="button" id="next-day" class="ghost" aria-label="วันถัดไป">›</button>
+          <button type="button" id="today" class="ghost">วันนี้</button>
+        </div>
+        <p class="muted small" id="tz-note"></p>
+
+        <ol id="booking-list" class="booking-list" aria-label="การจองของวันนี้"></ol>
+        <p id="bookings-empty" class="empty" hidden>วันนี้ยังว่างทั้งวัน</p>
+
+        <form id="booking-form" class="card form" novalidate>
+          <h3>จองห้องนี้</h3>
+          <label>ชื่อผู้จอง
+            <input name="booked_by" maxlength="100" required autocomplete="name" placeholder="ชื่อของคุณ">
+          </label>
+          <label>หัวข้อ (ไม่บังคับ)
+            <input name="title" maxlength="200" placeholder="เช่น ประชุมทีม">
+          </label>
+          <div class="row">
+            <label>เริ่ม
+              <input name="start" type="time" step="300" required>
+            </label>
+            <label>สิ้นสุด
+              <input name="end" type="time" step="300" required>
+            </label>
+          </div>
+          <p class="muted small">จองได้ 15 นาทีถึง 4 ชั่วโมง ห้ามจองย้อนหลัง และห้ามซ้อนกับการจองอื่น</p>
+          <p class="form-error" data-error hidden></p>
+          <button type="submit">จอง</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer muted small">
+    API อยู่ที่ <code>/api/v1</code> · สถานะระบบ <a href="/healthz">/healthz</a>
+  </footer>
+</body>
+</html>
