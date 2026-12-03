@@ -12,3 +12,4 @@ coverage*
 netlify-dist
 netlify.toml
 scripts/netlify-build.sh
+render.yaml

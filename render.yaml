@@ -1,0 +1,32 @@
+# Render Blueprint: one Docker web service + one PostgreSQL database.
+# Render -> New -> Blueprint -> pick this repo (Blueprint Path can stay empty).
+# Plans are "free" to avoid surprise charges; change them here when needed.
+
+databases:
+  - name: room-booking-db
+    plan: free
+    region: singapore
+    databaseName: booking
+    user: booking
+
+services:
+  - type: web
+    name: room-booking-no-agent
+    runtime: docker
+    plan: free
+    region: singapore # must match the database for the internal connection URL
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: room-booking-db
+          property: connectionString
+      - key: DB_DRIVER
+        value: postgres
+      - key: DB_AUTO_MIGRATE
+        value: "true"
+      - key: DEFAULT_TIMEZONE
+        value: Asia/Bangkok
+      # PORT is injected by Render; do not set PORT or HTTP_ADDR.

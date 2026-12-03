@@ -49,6 +49,14 @@ The image is a static binary on `distroless/static` running as a non-root user.
 
 ## Deploy on Render
 
+**Blueprint (one click):** Render → **New → Blueprint** → pick this repository, branch `master`, leave
+Blueprint Path empty. [`render.yaml`](render.yaml) creates the `room-booking-db` PostgreSQL database and
+the `room-booking-no-agent` Docker web service (free plans, region singapore), wires `DATABASE_URL`,
+turns on `DB_AUTO_MIGRATE` and sets the health check to `/healthz`. Then check
+`https://<service>.onrender.com/healthz`.
+
+**Manual:**
+
 1. Push this repository to GitHub or GitLab.
 2. In Render: **New → Postgres**. Pick a region and create it. Copy its **Internal Database URL**.
 3. **New → Web Service**, connect the repository. Render detects the `Dockerfile`; keep runtime **Docker**.
