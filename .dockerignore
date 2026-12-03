@@ -9,3 +9,6 @@ Dockerfile
 *.test
 coverage*
 .env*
+netlify-dist
+netlify.toml
+scripts/netlify-build.sh

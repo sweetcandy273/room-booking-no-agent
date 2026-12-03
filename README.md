@@ -67,6 +67,23 @@ Notes: the Internal URL only works from Render services in the same region; to c
 Render use the External URL with `?sslmode=require`. On deploys Render sends SIGTERM; the app drains
 requests within `SHUTDOWN_TIMEOUT` (10s by default).
 
+## Also on Netlify (proxy to Render)
+
+Netlify cannot run Docker or a long-running Go server, so `room-booking-no-agent.netlify.app` is a
+reverse proxy: every path (`/api/v1/*`, `/healthz`) is forwarded to the Render service. The API, the
+database and all booking rules stay on Render.
+
+1. Deploy on Render first (section above) and note the service URL, e.g.
+   `https://room-booking-no-agent.onrender.com`.
+2. Netlify: **Add new site → Import an existing project → GitHub** → pick `room-booking-no-agent`.
+   Set the site name to `room-booking-no-agent`. Build settings come from `netlify.toml`
+   (`sh scripts/netlify-build.sh`, publish `netlify-dist`); leave them as they are.
+3. Add environment variable `RENDER_URL` = the Render URL from step 1, then deploy.
+   The build fails on purpose if `RENDER_URL` is missing or not `https://`.
+4. Check `https://room-booking-no-agent.netlify.app/healthz`.
+
+If the Render URL changes, update `RENDER_URL` on Netlify and redeploy.
+
 ## API (`/api/v1`)
 
 | Method | Path | Success | Errors |

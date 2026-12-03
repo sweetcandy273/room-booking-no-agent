@@ -1,0 +1,6 @@
+# Netlify serves room-booking-no-agent.netlify.app as a reverse proxy in
+# front of the API running on Render (Netlify cannot run the Go server or
+# Docker). Set RENDER_URL in the Netlify site's environment variables.
+[build]
+  command = "sh scripts/netlify-build.sh"
+  publish = "netlify-dist"
