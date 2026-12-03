@@ -1,0 +1,11 @@
+.git
+.github
+.claude
+.golangci.yml
+Dockerfile
+.dockerignore
+*.md
+*.out
+*.test
+coverage*
+.env*
